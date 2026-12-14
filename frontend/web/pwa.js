@@ -149,6 +149,18 @@
         console.warn('No se pudo mostrar la notificación:', error);
         return false;
       }
+    },
+
+    async playSavedSound() {
+      try {
+        const audio = new Audio('/audio/yafue.mp4');
+        audio.volume = 1;
+        await audio.play();
+        return true;
+      } catch (error) {
+        console.warn('No se pudo reproducir el sonido de guardado:', error);
+        return false;
+      }
     }
   };
 })();

@@ -204,6 +204,7 @@ class _AddEntryModalState extends ConsumerState<AddEntryModal>
     if (success && mounted) {
       final messenger = ScaffoldMessenger.of(context);
       if (ref.read(manualEntryProvider).created) {
+        unawaited(PwaService.playSavedSound());
         unawaited(PwaService.notifySaved(widget.type, monto, _descripcionCtrl.text.trim()));
       }
       final captureKey = _activeCapture?.receiptKey;

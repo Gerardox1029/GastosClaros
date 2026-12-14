@@ -24,6 +24,9 @@ external JSPromise<JSString> _requestNotifications();
 @JS('gastosClarosPwa.notifySaved')
 external JSPromise<JSBoolean> _notifySaved(JSString type, JSNumber amount, JSString description);
 
+@JS('gastosClarosPwa.playSavedSound')
+external JSPromise<JSBoolean> _playSavedSound();
+
 class PwaService {
   static bool get isAvailable => _bridge != null;
   static String? get savedToken => isAvailable ? _getToken()?.toDart : null;
@@ -43,6 +46,15 @@ class PwaService {
     if (!isAvailable) return false;
     try {
       return (await _notifySaved(type.toJS, amount.toJS, description.toJS).toDart).toDart;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  static Future<bool> playSavedSound() async {
+    if (!isAvailable) return false;
+    try {
+      return (await _playSavedSound().toDart).toDart;
     } catch (_) {
       return false;
     }

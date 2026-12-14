@@ -8,6 +8,7 @@ class PwaService {
   static Future<String> requestNotifications() async => 'unsupported';
 
   static Future<bool> notifySaved(String type, double amount, String description) async => false;
+  static Future<bool> playSavedSound() async => false;
   static String? get savedToken => null;
   static void setToken(String token) {}
   static Future<void> clearToken() async {}
